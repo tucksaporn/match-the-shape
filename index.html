@@ -123,8 +123,13 @@ const DEFAULT = [
     form: `<ellipse class="maroon" cx="535.02" cy="437.37" rx="58.23" ry="58.81"/>`,
     hit:  `<ellipse class="hit" stroke-width="46" cx="535.02" cy="437.37" rx="58.23" ry="58.81"/>` },
   { name:'gold', size:1, target:1, P0:[958.55, 745.585], rot0:-70.7991,
-    form: `<rect class="gold" x="539.34" y="549.34" width="60.46" height="220.95"/>`,
-    hit:  `<rect class="hit" stroke-width="40" x="539.34" y="549.34" width="60.46" height="220.95"/>` },
+    // beads placed exactly where the outline's scallops are (same size and spacing as the dashed rectangle)
+    C:{ x:569.57, y:659.815 },
+    form: `<circle cx="539.34" cy="560.97" r="9.11" fill="#bea568"/><circle cx="539.34" cy="580.36" r="9.11" fill="#bea568"/><circle cx="539.34" cy="599.24" r="9.11" fill="#bea568"/><circle cx="539.34" cy="618.63" r="9.11" fill="#bea568"/><circle cx="539.34" cy="638.01" r="9.11" fill="#bea568"/><circle cx="539.34" cy="657.39" r="9.11" fill="#bea568"/><circle cx="539.34" cy="676.78" r="9.11" fill="#bea568"/><circle cx="539.34" cy="695.66" r="9.11" fill="#bea568"/><circle cx="539.34" cy="715.04" r="9.11" fill="#bea568"/><circle cx="539.34" cy="734.43" r="9.11" fill="#bea568"/><circle cx="539.34" cy="753.81" r="9.11" fill="#bea568"/><circle cx="599.8" cy="554.54" r="9.11" fill="#bea568"/><circle cx="599.8" cy="573.92" r="9.11" fill="#bea568"/><circle cx="599.8" cy="592.8" r="9.11" fill="#bea568"/><circle cx="599.8" cy="612.18" r="9.11" fill="#bea568"/><circle cx="599.8" cy="631.57" r="9.11" fill="#bea568"/><circle cx="599.8" cy="650.95" r="9.11" fill="#bea568"/><circle cx="599.8" cy="670.34" r="9.11" fill="#bea568"/><circle cx="599.8" cy="689.22" r="9.11" fill="#bea568"/><circle cx="599.8" cy="708.6" r="9.11" fill="#bea568"/><circle cx="599.8" cy="727.99" r="9.11" fill="#bea568"/><circle cx="599.8" cy="747.37" r="9.11" fill="#bea568"/><circle cx="599.8" cy="766.26" r="9.11" fill="#bea568"/><circle cx="546.94" cy="549.37" r="9.11" fill="#bea568"/><circle cx="566.32" cy="549.37" r="9.11" fill="#bea568"/><circle cx="585.7" cy="549.37" r="9.11" fill="#bea568"/><circle cx="542.1" cy="770.26" r="9.11" fill="#bea568"/><circle cx="560.97" cy="770.26" r="9.11" fill="#bea568"/><circle cx="580.34" cy="770.26" r="9.11" fill="#bea568"/><circle cx="599.71" cy="770.26" r="9.11" fill="#bea568"/>`,
+    hit:  `<rect class="hit" stroke-width="40" x="539.34" y="549.34" width="60.46" height="220.95"/>`,
+    // in the heap: your rectangle exactly as it is in the file
+    pile: `<rect class="gold" x="928.32" y="635.11" width="60.46" height="220.95" transform="translate(-60.8038 1405.6028) rotate(-70.7991)"/>` +
+          `<rect class="hit" stroke-width="40" x="928.32" y="635.11" width="60.46" height="220.95" transform="translate(-60.8038 1405.6028) rotate(-70.7991)"/>` },
   { name:'blue', size:1.25, target:4, P0:[992.55, 783.45], rot0:0, C:{ x:461.14, y:583.02 },   // centred on its 4 beads, not the line
     form: `<line class="blue" x1="461.14" y1="549.34" x2="461.14" y2="628.54"/>`,
     hit:  `<line class="hit" stroke-width="46" x1="461.14" y1="549.34" x2="461.14" y2="628.54"/>` },
@@ -143,7 +148,7 @@ function makePiece(o){
   if (o.pile){
     p.pile = fromMarkup(o.pile, wrap);
     const c = bboxCenter(p.pile);
-    p.P0 = c; p.rot0 = 0;
+    p.P0 = c; p.rot0 = o.rot0 || 0;
   } else { p.P0 = { x:o.P0[0], y:o.P0[1] }; p.rot0 = o.rot0; }
   p.T = o.T;
   p.P = { ...p.P0 }; p.rot = p.rot0;
